@@ -711,6 +711,14 @@
                 <div class="stat-label">Favorites</div>
                 <div class="stat-value" id="favorites-count">0</div>
             </div>
+            <div class="stat-item">
+                <div class="stat-label">Study Streak</div>
+                <div class="stat-value" id="streak-count">0 🔥</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Time Spent</div>
+                <div class="stat-value" id="time-spent">0h</div>
+            </div>
         </div>
 
         <!-- Progress Bar -->
@@ -745,12 +753,11 @@
             </div>
 
             <div class="control-group">
-                <label>Filter by Difficulty</label>
-                <div class="difficulty-filters">
-                    <button class="difficulty-btn basic active" data-difficulty="Basic">Basic</button>
-                    <button class="difficulty-btn easy active" data-difficulty="Easy">Easy</button>
-                    <button class="difficulty-btn medium active" data-difficulty="Medium">Medium</button>
-                    <button class="difficulty-btn hard active" data-difficulty="Hard">Hard</button>
+                <label>Quick Actions</label>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary" onclick="exportData()" style="flex: 1; min-width: 120px;">📥 Export</button>
+                    <button type="button" class="btn btn-secondary" onclick="importData()" style="flex: 1; min-width: 120px;">📤 Import</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetAll()" style="flex: 1; min-width: 120px;">🔄 Reset</button>
                 </div>
             </div>
 
@@ -959,32 +966,44 @@
             }
 
             function sortData(data, sortBy) {
+                const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
                 const topics = Object.keys(data);
 
+                // First, sort problems within each topic based on sortBy
+                topics.forEach(topic => {
+                    if (sortBy === 'name-asc') {
+                        data[topic].sort((a, b) => a['Problem Name'].localeCompare(b['Problem Name']));
+                    } else if (sortBy === 'name-desc') {
+                        data[topic].sort((a, b) => b['Problem Name'].localeCompare(a['Problem Name']));
+                    } else if (sortBy === 'difficulty-asc') {
+                        data[topic].sort((a, b) => (difficultyOrder[a['Difficulty']] || 0) - (difficultyOrder[b['Difficulty']] || 0));
+                    } else if (sortBy === 'difficulty-desc') {
+                        data[topic].sort((a, b) => (difficultyOrder[b['Difficulty']] || 0) - (difficultyOrder[a['Difficulty']] || 0));
+                    } else if (sortBy === 'progress') {
+                        data[topic].sort((a, b) => {
+                            const aCompleted = loadState(getProblemId(topic, a)) ? 1 : 0;
+                            const bCompleted = loadState(getProblemId(topic, b)) ? 1 : 0;
+                            return bCompleted - aCompleted;
+                        });
+                    }
+                });
+
+                // Then sort topics
                 if (sortBy === 'topic-asc') {
                     topics.sort();
                 } else if (sortBy === 'topic-desc') {
                     topics.sort().reverse();
                 } else if (sortBy === 'difficulty-asc') {
-                    const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
                     topics.sort((a, b) => {
                         const minDiffA = Math.min(...data[a].map(p => difficultyOrder[p['Difficulty']] || 0));
                         const minDiffB = Math.min(...data[b].map(p => difficultyOrder[p['Difficulty']] || 0));
                         return minDiffA - minDiffB;
                     });
                 } else if (sortBy === 'difficulty-desc') {
-                    const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
                     topics.sort((a, b) => {
                         const maxDiffA = Math.max(...data[a].map(p => difficultyOrder[p['Difficulty']] || 0));
                         const maxDiffB = Math.max(...data[b].map(p => difficultyOrder[p['Difficulty']] || 0));
                         return maxDiffB - maxDiffA;
-                    });
-                } else if (sortBy === 'name-asc' || sortBy === 'name-desc') {
-                    topics.forEach(topic => {
-                        data[topic].sort((a, b) => {
-                            const comparison = a['Problem Name'].localeCompare(b['Problem Name']);
-                            return sortBy === 'name-asc' ? comparison : -comparison;
-                        });
                     });
                 } else if (sortBy === 'progress') {
                     topics.sort((a, b) => {
@@ -993,6 +1012,14 @@
                         return completedB - completedA;
                     });
                 }
+
+                // Rebuild data object with sorted topics
+                const sortedData = {};
+                topics.forEach(topic => {
+                    sortedData[topic] = data[topic];
+                });
+                Object.keys(data).forEach(key => delete data[key]);
+                Object.keys(sortedData).forEach(key => data[key] = sortedData[key]);
             }
 
             function updateFilterTags() {
@@ -1293,11 +1320,172 @@
                 
                 topicsCountEl.textContent = Object.keys(groupedData).length;
                 favoritesCountEl.textContent = loadFavorites().length;
+                
+                updateStreak();
+                updateTimeSpent();
             }
 
             function updateTopicProgress(element, completed, total) {
                 element.textContent = `${completed}/${total}`;
             }
+
+            function updateStreak() {
+                const lastStudyDate = localStorage.getItem('dsa_last_study_date');
+                const today = new Date().toDateString();
+                const streak = parseInt(localStorage.getItem('dsa_streak') || '0');
+                
+                if (lastStudyDate !== today && completedProblems > 0) {
+                    const yesterday = new Date(Date.now() - 86400000).toDateString();
+                    if (lastStudyDate === yesterday) {
+                        localStorage.setItem('dsa_streak', streak + 1);
+                    } else {
+                        localStorage.setItem('dsa_streak', '1');
+                    }
+                    localStorage.setItem('dsa_last_study_date', today);
+                }
+                
+                const currentStreak = parseInt(localStorage.getItem('dsa_streak') || '0');
+                document.getElementById('streak-count').textContent = currentStreak + ' 🔥';
+            }
+
+            function updateTimeSpent() {
+                const timeSpent = parseInt(localStorage.getItem('dsa_time_spent') || '0');
+                const hours = Math.floor(timeSpent / 60);
+                document.getElementById('time-spent').textContent = hours + 'h';
+            }
+
+            window.exportData = function() {
+                const data = {
+                    problems: allProblems,
+                    customProblems: loadCustomProblems(),
+                    favorites: loadFavorites(),
+                    completedProblems: Object.keys(localStorage).filter(k => k.startsWith(STORAGE_PREFIX)).map(k => ({ id: k, completed: localStorage.getItem(k) })),
+                    exportDate: new Date().toISOString()
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `dsa-revision-${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+                alert('Data exported successfully! 📥');
+            };
+
+            window.importData = function() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            
+                            if (data.customProblems) {
+                                saveCustomProblems(data.customProblems);
+                            }
+                            if (data.favorites) {
+                                saveFavorites(data.favorites);
+                            }
+                            if (data.completedProblems) {
+                                data.completedProblems.forEach(item => {
+                                    localStorage.setItem(item.id, item.completed);
+                                });
+                            }
+                            
+                            allProblems = data.problems || [];
+                            groupedData = groupDataByTopic(allProblems);
+                            applyFiltersAndSort();
+                            updateStats();
+                            populateTopicSelect();
+                            
+                            alert('Data imported successfully! 📤');
+                        } catch (error) {
+                            alert('Error importing data: ' + error.message);
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            };
+
+            window.resetAll = function() {
+                if (confirm('Are you sure you want to reset all progress? This cannot be undone!')) {
+                    Object.keys(localStorage).forEach(key => {
+                        if (key.startsWith(STORAGE_PREFIX) || key.startsWith('dsa_')) {
+                            localStorage.removeItem(key);
+                        }
+                    });
+                    completedProblems = 0;
+                    applyFiltersAndSort();
+                    updateStats();
+                    alert('All progress has been reset! 🔄');
+                }
+            };
+
+            addQuestionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const topic = document.getElementById('topicSelect').value;
+                const questionName = document.getElementById('questionName').value;
+                const difficulty = document.getElementById('difficulty').value;
+                const description = document.getElementById('description').value;
+
+                if (!topic || !questionName || !difficulty || !description) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const newProblem = {
+                    'Data Structure/Topic': topic,
+                    'Problem Name': questionName,
+                    'Difficulty': difficulty,
+                    'Algorithm/Technique/Description': description
+                };
+
+                const customProblems = loadCustomProblems();
+                customProblems.push(newProblem);
+                saveCustomProblems(customProblems);
+
+                allProblems.push(newProblem);
+                groupedData = groupDataByTopic(allProblems);
+                
+                applyFiltersAndSort();
+                updateStats();
+                populateTopicSelect();
+
+                addQuestionForm.reset();
+                closeModal();
+                
+                alert('Question added successfully! 🎉');
+            });
+
+            window.openModal = function() {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeModal = function() {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+                addQuestionForm.reset();
+            };
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
 
             loadAndProcessCSV();
         });
