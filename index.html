@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Revision To-Do List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 50%, #0f172a 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background gradient */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Smooth animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        header {
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        #topics-container > * {
+            animation: slideInUp 0.5s ease-out backwards;
+        }
+
+        #topics-container > *:nth-child(1) { animation-delay: 0.1s; }
+        #topics-container > *:nth-child(2) { animation-delay: 0.2s; }
+        #topics-container > *:nth-child(3) { animation-delay: 0.3s; }
+        #topics-container > *:nth-child(n+4) { animation-delay: 0.4s; }
+
+        /* Enhanced checkbox styling */
+        .form-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 2px solid #475569;
+            border-radius: 0.5rem;
+            background-color: #1e293b;
+            cursor: pointer;
+            display: inline-block;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-checkbox:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .form-checkbox:checked {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-color: #1d4ed8;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .form-checkbox:checked::after {
+            content: '✔';
+            position: absolute;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: slideInDown 0.3s ease-out;
+        }
+
+        .form-checkbox:checked + label {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        /* Details/Summary styling */
+        details {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        details[open] {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        summary {
+            list-style: none;
+            position: relative;
+            padding-left: 2rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: '▶';
+            position: absolute;
+            left: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.75rem;
+            color: #3b82f6;
+        }
+
+        details[open] > summary::before {
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        summary:hover {
+            color: #3b82f6;
+        }
+
+        /* Card hover effects */
+        .topic-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .topic-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .problem-item {
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .problem-item:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left-color: #3b82f6;
+            padding-left: calc(1rem + 3px);
+        }
+
+        /* Progress bar animation */
+        #overall-progress-bar {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Difficulty badges */
+        .badge {
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideInUp 0.3s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            color: #3b82f6;
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 0.5rem;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Button styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background-color: #334155;
+            color: #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        .btn-add {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-add:active {
+            transform: scale(0.95);
+        }
+
+        /* Modal button group */
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+        }
+
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .btn-add {
+                width: 3rem;
+                height: 3rem;
+                font-size: 1.25rem;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            summary {
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Stats card */
+        .stats-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Controls section */
+        .controls-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 0.75rem;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .control-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .control-group select,
+        .control-group input {
+            padding: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 0.5rem;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .control-group select:focus,
+        .control-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-radius: 2rem;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tag:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+
+        .filter-tag .remove {
+            font-weight: bold;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        .filter-tag:hover .remove {
+            opacity: 1;
+        }
+
+        .no-results {
+            text-center;
+            padding: 3rem 1rem;
+            color: #94a3b8;
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Favorite button */
+        .btn-favorite {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0.25rem;
+        }
+
+        .btn-favorite:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-favorite.favorited {
+            color: #fbbf24;
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+        }
+
+        /* Enhanced stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Difficulty filter buttons */
+        .difficulty-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid;
+            border-radius: 0.5rem;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .difficulty-btn.basic {
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .difficulty-btn.basic.active {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .difficulty-btn.easy {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .difficulty-btn.easy.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .difficulty-btn.medium {
+            border-color: #f59e0b;
+            color: #f59e0b;
+        }
+
+        .difficulty-btn.medium.active {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .difficulty-btn.hard {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .difficulty-btn.hard.active {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+        <header class="text-center mb-12">
+            <div class="mb-4">
+                <h1 class="text-4xl md:text-5xl font-bold mb-2">
+                    <span class="gradient-text">DSA Revision</span>
+                </h1>
+                <p class="text-gray-400 text-lg">Master Data Structures & Algorithms from Basic to Advanced</p>
+            </div>
+        </header>
+
+        <!-- Enhanced stats section with more metrics -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-label">Overall Progress</div>
+                <div class="stat-value" id="overall-progress-text">0/0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Topics Covered</div>
+                <div class="stat-value" id="topics-count">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Completion Rate</div>
+                <div class="stat-value" id="completion-rate">0%</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Favorites</div>
+                <div class="stat-value" id="favorites-count">0</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-sm font-semibold text-gray-300">Progress</span>
+                <span class="text-xs text-gray-500">Keep grinding! 🚀</span>
+            </div>
+            <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden border border-gray-700">
+                <div id="overall-progress-bar" class="h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-section">
+            <div class="control-group">
+                <label for="searchInput">Search Questions</label>
+                <input type="text" id="searchInput" placeholder="Search by name or algorithm...">
+            </div>
+
+            <div class="control-group">
+                <label for="sortBy">Sort By</label>
+                <select id="sortBy">
+                    <option value="topic-asc">Topic (A-Z)</option>
+                    <option value="topic-desc">Topic (Z-A)</option>
+                    <option value="difficulty-asc">Difficulty (Basic → Hard)</option>
+                    <option value="difficulty-desc">Difficulty (Hard → Basic)</option>
+                    <option value="name-asc">Question Name (A-Z)</option>
+                    <option value="name-desc">Question Name (Z-A)</option>
+                    <option value="progress">Progress (Completed First)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Filter by Difficulty</label>
+                <div class="difficulty-filters">
+                    <button class="difficulty-btn basic active" data-difficulty="Basic">Basic</button>
+                    <button class="difficulty-btn easy active" data-difficulty="Easy">Easy</button>
+                    <button class="difficulty-btn medium active" data-difficulty="Medium">Medium</button>
+                    <button class="difficulty-btn hard active" data-difficulty="Hard">Hard</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="showFavoritesOnly">
+                    <input type="checkbox" id="showFavoritesOnly" style="margin-right: 0.5rem;">
+                    Show Favorites Only
+                </label>
+            </div>
+
+            <div id="filterTags" class="filter-tags"></div>
+        </div>
+
+        <!-- Topics Container -->
+        <main id="topics-container" class="space-y-4">
+            <div class="text-center text-gray-400 p-12 bg-gray-800/50 rounded-lg border border-gray-700">
+                <div class="loading mx-auto mb-4"></div>
+                <p>Loading your DSA questions...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Question Modal -->
+    <div id="addQuestionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Question</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="addQuestionForm">
+                <div class="form-group">
+                    <label for="topicSelect">Topic/Data Structure</label>
+                    <select id="topicSelect" required>
+                        <option value="">Select or type a topic...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="questionName">Question Name</label>
+                    <input type="text" id="questionName" placeholder="e.g., Two Sum Problem" required>
+                </div>
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" required>
+                        <option value="Basic">Basic</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Algorithm/Technique</label>
+                    <textarea id="description" placeholder="e.g., Hash map approach" required></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Add Button -->
+    <button class="btn-add" onclick="openModal()" title="Add new question">+</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const topicsContainer = document.getElementById('topics-container');
+            const overallProgressText = document.getElementById('overall-progress-text');
+            const overallProgressBar = document.getElementById('overall-progress-bar');
+            const topicsCountEl = document.getElementById('topics-count');
+            const completionRateEl = document.getElementById('completion-rate');
+            const favoritesCountEl = document.getElementById('favorites-count');
+            const modal = document.getElementById('addQuestionModal');
+            const topicSelect = document.getElementById('topicSelect');
+            const addQuestionForm = document.getElementById('addQuestionForm');
+            const searchInput = document.getElementById('searchInput');
+            const sortBySelect = document.getElementById('sortBy');
+            const showFavoritesCheckbox = document.getElementById('showFavoritesOnly');
+            const filterTagsContainer = document.getElementById('filterTags');
+            
+            let totalProblems = 0;
+            let completedProblems = 0;
+            let allProblems = [];
+            let groupedData = {};
+            let filteredData = {};
+            let activeDifficulties = new Set(['Basic', 'Easy', 'Medium', 'Hard']);
+            let searchTerm = '';
+            let showFavoritesOnly = false;
+            
+            const STORAGE_PREFIX = 'dsa_todo_';
+            const CUSTOM_PROBLEMS_KEY = 'dsa_custom_problems';
+            const FAVORITES_KEY = 'dsa_favorites';
+
+            // Load custom problems from localStorage
+            function loadCustomProblems() {
+                try {
+                    const custom = localStorage.getItem(CUSTOM_PROBLEMS_KEY);
+                    return custom ? JSON.parse(custom) : [];
+                } catch (e) {
+                    console.warn('Could not load custom problems:', e);
+                    return [];
+                }
+            }
+
+            // Save custom problems to localStorage
+            function saveCustomProblems(problems) {
+                try {
+                    localStorage.setItem(CUSTOM_PROBLEMS_KEY, JSON.stringify(problems));
+                } catch (e) {
+                    console.warn('Could not save custom problems:', e);
+                }
+            }
+
+            function loadFavorites() {
+                try {
+                    const favorites = localStorage.getItem(FAVORITES_KEY);
+                    return favorites ? JSON.parse(favorites) : [];
+                } catch (e) {
+                    console.warn('Could not load favorites:', e);
+                    return [];
+                }
+            }
+
+            function saveFavorites(favorites) {
+                try {
+                    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+                } catch (e) {
+                    console.warn('Could not save favorites:', e);
+                }
+            }
+
+            function isFavorited(problemId) {
+                return loadFavorites().includes(problemId);
+            }
+
+            function toggleFavorite(problemId) {
+                const favorites = loadFavorites();
+                const index = favorites.indexOf(problemId);
+                if (index > -1) {
+                    favorites.splice(index, 1);
+                } else {
+                    favorites.push(problemId);
+                }
+                saveFavorites(favorites);
+                updateStats();
+                return !isFavorited(problemId);
+            }
+
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const difficulty = btn.dataset.difficulty;
+                    btn.classList.toggle('active');
+                    
+                    if (btn.classList.contains('active')) {
+                        activeDifficulties.add(difficulty);
+                    } else {
+                        activeDifficulties.delete(difficulty);
+                    }
+                    
+                    applyFiltersAndSort();
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                searchTerm = e.target.value.toLowerCase();
+                applyFiltersAndSort();
+            });
+
+            sortBySelect.addEventListener('change', () => {
+                applyFiltersAndSort();
+            });
+
+            showFavoritesCheckbox.addEventListener('change', (e) => {
+                showFavoritesOnly = e.target.checked;
+                applyFiltersAndSort();
+            });
+
+            function applyFiltersAndSort() {
+                filteredData = {};
+                const favorites = loadFavorites();
+
+                // Filter by difficulty and search
+                Object.keys(groupedData).forEach(topic => {
+                    const filtered = groupedData[topic].filter(problem => {
+                        const matchesDifficulty = activeDifficulties.has(problem['Difficulty']);
+                        const matchesSearch = searchTerm === '' || 
+                            problem['Problem Name'].toLowerCase().includes(searchTerm) ||
+                            problem['Algorithm/Technique/Description'].toLowerCase().includes(searchTerm) ||
+                            topic.toLowerCase().includes(searchTerm);
+                        const matchesFavorite = !showFavoritesOnly || favorites.includes(getProblemId(topic, problem));
+                        
+                        return matchesDifficulty && matchesSearch && matchesFavorite;
+                    });
+
+                    if (filtered.length > 0) {
+                        filteredData[topic] = filtered;
+                    }
+                });
+
+                // Sort
+                const sortBy = sortBySelect.value;
+                sortData(filteredData, sortBy);
+
+                renderTopics(filteredData);
+                updateFilterTags();
+            }
+
+            function sortData(data, sortBy) {
+                const topics = Object.keys(data);
+
+                if (sortBy === 'topic-asc') {
+                    topics.sort();
+                } else if (sortBy === 'topic-desc') {
+                    topics.sort().reverse();
+                } else if (sortBy === 'difficulty-asc') {
+                    const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
+                    topics.sort((a, b) => {
+                        const minDiffA = Math.min(...data[a].map(p => difficultyOrder[p['Difficulty']] || 0));
+                        const minDiffB = Math.min(...data[b].map(p => difficultyOrder[p['Difficulty']] || 0));
+                        return minDiffA - minDiffB;
+                    });
+                } else if (sortBy === 'difficulty-desc') {
+                    const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
+                    topics.sort((a, b) => {
+                        const maxDiffA = Math.max(...data[a].map(p => difficultyOrder[p['Difficulty']] || 0));
+                        const maxDiffB = Math.max(...data[b].map(p => difficultyOrder[p['Difficulty']] || 0));
+                        return maxDiffB - maxDiffA;
+                    });
+                } else if (sortBy === 'name-asc' || sortBy === 'name-desc') {
+                    topics.forEach(topic => {
+                        data[topic].sort((a, b) => {
+                            const comparison = a['Problem Name'].localeCompare(b['Problem Name']);
+                            return sortBy === 'name-asc' ? comparison : -comparison;
+                        });
+                    });
+                } else if (sortBy === 'progress') {
+                    topics.sort((a, b) => {
+                        const completedA = data[a].filter(p => loadState(getProblemId(a, p))).length;
+                        const completedB = data[b].filter(p => loadState(getProblemId(b, p))).length;
+                        return completedB - completedA;
+                    });
+                }
+            }
+
+            function updateFilterTags() {
+                filterTagsContainer.innerHTML = '';
+                
+                if (searchTerm) {
+                    const tag = document.createElement('div');
+                    tag.className = 'filter-tag';
+                    tag.innerHTML = `Search: "${searchTerm}" <span class="remove">×</span>`;
+                    tag.addEventListener('click', () => {
+                        searchInput.value = '';
+                        searchTerm = '';
+                        applyFiltersAndSort();
+                    });
+                    filterTagsContainer.appendChild(tag);
+                }
+
+                if (showFavoritesOnly) {
+                    const tag = document.createElement('div');
+                    tag.className = 'filter-tag';
+                    tag.innerHTML = '⭐ Favorites Only <span class="remove">×</span>';
+                    tag.addEventListener('click', () => {
+                        showFavoritesCheckbox.checked = false;
+                        showFavoritesOnly = false;
+                        applyFiltersAndSort();
+                    });
+                    filterTagsContainer.appendChild(tag);
+                }
+
+                const inactiveDifficulties = ['Basic', 'Easy', 'Medium', 'Hard'].filter(d => !activeDifficulties.has(d));
+                inactiveDifficulties.forEach(difficulty => {
+                    const tag = document.createElement('div');
+                    tag.className = 'filter-tag';
+                    tag.innerHTML = `Excluding ${difficulty} <span class="remove">×</span>`;
+                    tag.addEventListener('click', () => {
+                        document.querySelector(`.difficulty-btn.${difficulty.toLowerCase()}`).click();
+                    });
+                    filterTagsContainer.appendChild(tag);
+                });
+            }
+
+            function getProblemId(topic, problem) {
+                return STORAGE_PREFIX + topic.replace(/[^a-zA-Z0-9]/g, '-') + '-' + problem['Problem Name'].replace(/[^a-zA-Z0-9]/g, '-');
+            }
+
+            // Load and process CSV
+            async function loadAndProcessCSV() {
+                try {
+                    const response = await fetch('Comprehensive_DSA_Questions_Basic_to_Advanced.csv');
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const csvText = await response.text();
+                    allProblems = parseCSV(csvText);
+                    
+                    const customProblems = loadCustomProblems();
+                    allProblems = [...allProblems, ...customProblems];
+                    
+                    groupedData = groupDataByTopic(allProblems);
+                    
+                    topicsContainer.innerHTML = '';
+                    applyFiltersAndSort();
+                    updateStats();
+                    populateTopicSelect();
+
+                } catch (error) {
+                    console.error('Error loading CSV:', error);
+                    topicsContainer.innerHTML = `
+                        <div class="text-center text-red-400 p-8 bg-gray-800 rounded-lg border border-red-700">
+                            <p><strong>Error:</strong> Could not load questions.</p>
+                            <p class="text-sm mt-2">Please make sure the CSV file is available.</p>
+                        </div>
+                    `;
+                }
+            }
+
+            function parseCSV(text) {
+                const lines = text.trim().split('\n');
+                if (lines.length === 0) return [];
+
+                const headers = lines.shift().split(',').map(h => h.replace(/^\uFEFF/, '').trim());
+
+                return lines.map(line => {
+                    const values = line.split(',');
+                    const obj = {};
+                    headers.forEach((header, index) => {
+                        obj[header] = values[index] ? values[index].trim() : '';
+                    });
+                    return obj;
+                });
+            }
+
+            function groupDataByTopic(problems) {
+                return problems.reduce((acc, problem) => {
+                    const topic = problem['Data Structure/Topic'];
+                    if (!topic) return acc;
+
+                    if (!acc[topic]) {
+                        acc[topic] = [];
+                    }
+                    acc[topic].push(problem);
+                    return acc;
+                }, {});
+            }
+
+            function populateTopicSelect() {
+                const topics = Object.keys(groupedData).sort();
+                const currentValue = topicSelect.value;
+                
+                topicSelect.innerHTML = '<option value="">Select or type a topic...</option>';
+                topics.forEach(topic => {
+                    const option = document.createElement('option');
+                    option.value = topic;
+                    option.textContent = topic;
+                    topicSelect.appendChild(option);
+                });
+
+                if (currentValue) {
+                    topicSelect.value = currentValue;
+                }
+            }
+
+            function renderTopics(data) {
+                const topics = Object.keys(data);
+                
+                if (topics.length === 0) {
+                    topicsContainer.innerHTML = `
+                        <div class="no-results">
+                            <div class="no-results-icon">🔍</div>
+                            <p>No questions found matching your filters.</p>
+                            <p style="font-size: 0.875rem; margin-top: 0.5rem;">Try adjusting your search or filters.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                totalProblems = 0;
+                completedProblems = 0;
+                topicsContainer.innerHTML = '';
+                const favorites = loadFavorites();
+
+                topics.forEach((topic, index) => {
+                    const problems = data[topic];
+                    
+                    const detailsElement = document.createElement('details');
+                    detailsElement.className = 'topic-card bg-gray-800/50 rounded-lg shadow-lg overflow-hidden';
+                    if (index === 0) {
+                        detailsElement.open = true;
+                    }
+
+                    const summaryElement = document.createElement('summary');
+                    summaryElement.className = 'p-4 cursor-pointer hover:bg-gray-700/50 transition-colors';
+                    
+                    const summaryContent = document.createElement('div');
+                    summaryContent.className = 'flex justify-between items-center';
+                    
+                    const topicTitle = document.createElement('h2');
+                    topicTitle.className = 'text-lg md:text-xl font-semibold text-white';
+                    topicTitle.textContent = topic;
+                    
+                    const topicProgress = document.createElement('span');
+                    topicProgress.className = 'text-sm text-gray-400 font-medium bg-gray-700/50 px-3 py-1 rounded-full';
+                    topicProgress.id = `progress-${topic.replace(/[^a-zA-Z0-9]/g, '-')}`;
+                    
+                    summaryContent.appendChild(topicTitle);
+                    summaryContent.appendChild(topicProgress);
+                    summaryElement.appendChild(summaryContent);
+                    
+                    const ulElement = document.createElement('ul');
+                    ulElement.className = 'divide-y divide-gray-700 border-t border-gray-700';
+
+                    let topicCompletedCount = 0;
+
+                    problems.forEach(problem => {
+                        const problemId = getProblemId(topic, problem);
+                        const isChecked = loadState(problemId);
+                        const isFav = favorites.includes(problemId);
+
+                        if (isChecked) {
+                            topicCompletedCount++;
+                            completedProblems++;
+                        }
+                        totalProblems++;
+
+                        const liElement = document.createElement('li');
+                        liElement.className = 'problem-item p-4 flex items-start space-x-4';
+
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.id = problemId;
+                        checkbox.checked = isChecked;
+                        checkbox.className = 'form-checkbox mt-1';
+                        
+                        checkbox.addEventListener('change', (e) => {
+                            const checked = e.target.checked;
+                            saveState(problemId, checked);
+                            
+                            if (checked) {
+                                completedProblems++;
+                                topicCompletedCount++;
+                            } else {
+                                completedProblems--;
+                                topicCompletedCount--;
+                            }
+                            updateStats();
+                            updateTopicProgress(topicProgress, topicCompletedCount, problems.length);
+                        });
+
+                        const labelContainer = document.createElement('div');
+                        labelContainer.className = 'flex-1 min-w-0';
+
+                        const label = document.createElement('label');
+                        label.htmlFor = problemId;
+                        label.textContent = problem['Problem Name'];
+                        label.className = 'font-medium text-gray-100 cursor-pointer transition-colors';
+
+                        const description = document.createElement('p');
+                        description.textContent = problem['Algorithm/Technique/Description'];
+                        description.className = 'text-sm text-gray-400 mt-1';
+                        
+                        const difficulty = problem['Difficulty'];
+                        const badge = document.createElement('span');
+                        badge.textContent = difficulty;
+                        badge.className = `badge ml-auto flex-shrink-0 px-3 py-1 text-xs rounded-full ${getDifficultyBadge(difficulty)}`;
+
+                        const favoriteBtn = document.createElement('button');
+                        favoriteBtn.className = 'btn-favorite';
+                        favoriteBtn.textContent = isFav ? '⭐' : '☆';
+                        if (isFav) favoriteBtn.classList.add('favorited');
+                        favoriteBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            toggleFavorite(problemId);
+                            favoriteBtn.textContent = isFav ? '☆' : '⭐';
+                            favoriteBtn.classList.toggle('favorited');
+                            updateStats();
+                        });
+
+                        labelContainer.appendChild(label);
+                        labelContainer.appendChild(description);
+                        
+                        liElement.appendChild(checkbox);
+                        liElement.appendChild(labelContainer);
+                        liElement.appendChild(favoriteBtn);
+                        liElement.appendChild(badge);
+                        ulElement.appendChild(liElement);
+                    });
+
+                    updateTopicProgress(topicProgress, topicCompletedCount, problems.length);
+                    detailsElement.appendChild(summaryElement);
+                    detailsElement.appendChild(ulElement);
+                    topicsContainer.appendChild(detailsElement);
+                });
+            }
+
+            function getDifficultyBadge(difficulty) {
+                switch (difficulty) {
+                    case 'Basic':
+                        return 'bg-emerald-900/50 text-emerald-300 border border-emerald-700';
+                    case 'Easy':
+                        return 'bg-blue-900/50 text-blue-300 border border-blue-700';
+                    case 'Medium':
+                        return 'bg-amber-900/50 text-amber-300 border border-amber-700';
+                    case 'Hard':
+                        return 'bg-red-900/50 text-red-300 border border-red-700';
+                    default:
+                        return 'bg-gray-700/50 text-gray-300 border border-gray-600';
+                }
+            }
+
+            function saveState(id, isChecked) {
+                try {
+                    localStorage.setItem(id, isChecked);
+                } catch (e) {
+                    console.warn('Could not save state:', e);
+                }
+            }
+
+            function loadState(id) {
+                try {
+                    return localStorage.getItem(id) === 'true';
+                } catch (e) {
+                    console.warn('Could not load state:', e);
+                    return false;
+                }
+            }
+
+            function updateStats() {
+                if (totalProblems === 0) {
+                    overallProgressText.textContent = '0/0';
+                    overallProgressBar.style.width = '0%';
+                    completionRateEl.textContent = '0%';
+                } else {
+                    const percentage = Math.round((completedProblems / totalProblems) * 100);
+                    overallProgressText.textContent = `${completedProblems}/${totalProblems}`;
+                    overallProgressBar.style.width = `${percentage}%`;
+                    completionRateEl.textContent = `${percentage}%`;
+                }
+                
+                topicsCountEl.textContent = Object.keys(groupedData).length;
+                favoritesCountEl.textContent = loadFavorites().length;
+            }
+
+            function updateTopicProgress(element, completed, total) {
+                element.textContent = `${completed}/${total}`;
+            }
+
+            loadAndProcessCSV();
+        });
+    </script>
+</body>
+</html>

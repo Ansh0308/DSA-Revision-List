@@ -1,0 +1,494 @@
+Data Structure/Topic,Problem Name,Difficulty,Algorithm/Technique/Description
+Arrays & Matrix,Traversal and Basic Operations,Basic,"Array traversal, insertion, deletion"
+Arrays & Matrix,Linear Search,Basic,Find element in unsorted array
+Arrays & Matrix,Binary Search,Basic,Find element in sorted array
+Arrays & Matrix,Find Min/Max,Basic,Find minimum and maximum element
+Arrays & Matrix,Reverse an Array,Basic,Reverse array elements
+Arrays & Matrix,Rotate Array,Basic,Rotate array by k positions
+Arrays & Matrix,Two Sum,Easy,Find two numbers that add to target
+Arrays & Matrix,Remove Duplicates,Easy,Remove duplicates from sorted array
+Arrays & Matrix,Merge Sorted Arrays,Easy,Merge two sorted arrays
+Arrays & Matrix,Kadane's Algorithm,Medium,Maximum subarray sum
+Arrays & Matrix,Three Sum,Medium,Find triplets with given sum
+Arrays & Matrix,Container With Most Water,Medium,Two pointer technique
+Arrays & Matrix,Product of Array Except Self,Medium,Array manipulation
+Arrays & Matrix,Find Missing Number,Medium,Mathematical approach
+Arrays & Matrix,Subarray Sum Equals K,Medium,Prefix sum with hashing
+Arrays & Matrix,Set Matrix Zeroes,Medium,In-place matrix modification
+Arrays & Matrix,Spiral Matrix Traversal,Medium,2D array traversal
+Arrays & Matrix,Merge Intervals,Medium,Interval manipulation
+Arrays & Matrix,Insert Interval,Medium,Interval insertion
+Arrays & Matrix,Median of Two Sorted Arrays,Hard,Binary search technique
+Arrays & Matrix,Trapping Rain Water,Hard,Two pointer or stack
+Arrays & Matrix,First Missing Positive,Hard,In-place hashing
+Arrays & Matrix,Sliding Window Maximum,Hard,Deque implementation
+Arrays & Matrix,Maximum Rectangle in Binary Matrix,Hard,Histogram + DP
+Arrays & Matrix,Search in Rotated Sorted Array,Hard,Modified binary search
+Arrays & Matrix,Longest Consecutive Sequence,Hard,Hashing technique
+Strings,String Reversal,Basic,Reverse a string
+Strings,Palindrome Check,Basic,Check if string is palindrome
+Strings,String Concatenation,Basic,Concatenate strings
+Strings,Character Frequency Count,Basic,Count character occurrences
+Strings,Valid Anagram,Easy,Check if two strings are anagrams
+Strings,First Unique Character,Easy,Find first non-repeating character
+Strings,Valid Parentheses,Easy,Check balanced brackets
+Strings,Longest Substring Without Repeating,Medium,Sliding window technique
+Strings,Group Anagrams,Medium,Hash map grouping
+Strings,Longest Palindromic Substring,Medium,Expand around center or DP
+Strings,String to Integer (atoi),Medium,String parsing
+Strings,Implement strStr(),Medium,Pattern matching - KMP algorithm
+Strings,Zigzag Conversion,Medium,String manipulation
+Strings,Generate Parentheses,Medium,Backtracking
+Strings,Letter Combinations of Phone,Medium,Backtracking
+Strings,Minimum Window Substring,Hard,Sliding window + hash map
+Strings,Edit Distance,Hard,Dynamic programming
+Strings,Regular Expression Matching,Hard,DP or recursion
+Strings,Wildcard Matching,Hard,Dynamic programming
+Strings,Shortest Palindrome,Hard,KMP algorithm
+Strings,Word Break II,Hard,Backtracking + memoization
+Linked Lists,Traversal,Basic,Iterate through linked list
+Linked Lists,Insert at Beginning/End,Basic,Node insertion
+Linked Lists,Delete Node,Basic,Node deletion
+Linked Lists,Search Element,Basic,Find element in list
+Linked Lists,Middle of Linked List,Easy,Fast/slow pointer
+Linked Lists,Reverse Linked List,Easy,Iterative/recursive reversal
+Linked Lists,Detect Cycle,Easy,Floyd's algorithm
+Linked Lists,Merge Two Sorted Lists,Easy,Two pointer merging
+Linked Lists,Remove Nth Node from End,Medium,Two pointer technique
+Linked Lists,Add Two Numbers,Medium,List manipulation
+Linked Lists,Intersection of Two Lists,Medium,Two pointer approach
+Linked Lists,Palindrome Linked List,Medium,Fast/slow pointer + reversal
+Linked Lists,Reorder List,Medium,Find middle + reverse + merge
+Linked Lists,Sort List,Medium,Merge sort on linked list
+Linked Lists,Rotate List,Medium,Find length + circular connection
+Linked Lists,Copy List with Random Pointer,Medium,Hash map cloning
+Linked Lists,Reverse Nodes in K-Group,Hard,Complex reversal
+Linked Lists,Merge K Sorted Lists,Hard,Min heap or divide & conquer
+Linked Lists,LRU Cache,Hard,Doubly linked list + hash map
+Linked Lists,LFU Cache,Hard,Multiple data structures
+Stacks & Queues,Stack Implementation (Array),Basic,"Push, pop, peek operations"
+Stacks & Queues,Stack Implementation (Linked List),Basic,Dynamic stack
+Stacks & Queues,Queue Implementation (Array),Basic,"Enqueue, dequeue operations"
+Stacks & Queues,Queue Implementation (Linked List),Basic,Dynamic queue
+Stacks & Queues,Valid Parentheses,Easy,Bracket matching
+Stacks & Queues,Min Stack,Easy,Stack with min operation
+Stacks & Queues,Implement Queue using Stacks,Easy,Two stack approach
+Stacks & Queues,Implement Stack using Queues,Easy,Two queue approach
+Stacks & Queues,Next Greater Element,Medium,Monotonic stack
+Stacks & Queues,Daily Temperatures,Medium,Monotonic stack
+Stacks & Queues,Evaluate Reverse Polish Notation,Medium,Stack evaluation
+Stacks & Queues,Decode String,Medium,Nested stack processing
+Stacks & Queues,Remove K Digits,Medium,Monotonic stack
+Stacks & Queues,Asteroid Collision,Medium,Stack simulation
+Stacks & Queues,Car Fleet,Medium,Stack + sorting
+Stacks & Queues,Largest Rectangle in Histogram,Hard,Monotonic stack
+Stacks & Queues,Maximal Rectangle,Hard,Stack + histogram
+Stacks & Queues,Basic Calculator,Hard,Stack + parsing
+Stacks & Queues,Trapping Rain Water,Hard,Stack or two pointer
+Heaps & Priority Queues,Heap Implementation,Basic,Build min/max heap
+Heaps & Priority Queues,Heap Insert,Basic,Insert element and heapify
+Heaps & Priority Queues,Heap Delete,Basic,Delete root and heapify
+Heaps & Priority Queues,Kth Largest Element,Easy,Min heap approach
+Heaps & Priority Queues,Last Stone Weight,Easy,Max heap simulation
+Heaps & Priority Queues,Top K Frequent Elements,Medium,Min heap + hash map
+Heaps & Priority Queues,Kth Smallest in Matrix,Medium,Min heap
+Heaps & Priority Queues,Find Median from Data Stream,Medium,Two heaps
+Heaps & Priority Queues,Reorganize String,Medium,Max heap greedy
+Heaps & Priority Queues,K Closest Points to Origin,Medium,Max heap
+Heaps & Priority Queues,Merge K Sorted Lists,Medium,Min heap
+Heaps & Priority Queues,Task Scheduler,Medium,Max heap + queue
+Heaps & Priority Queues,Sliding Window Median,Hard,Two heaps
+Heaps & Priority Queues,IPO,Hard,Two heaps optimization
+Heaps & Priority Queues,Find K Pairs with Smallest Sums,Hard,Min heap
+Hashing,Hash Table Implementation,Basic,Hash function design
+Hashing,Collision Handling (Chaining),Basic,Separate chaining
+Hashing,Collision Handling (Open Addressing),Basic,Linear/quadratic probing
+Hashing,Contains Duplicate,Easy,Hash set usage
+Hashing,Two Sum,Easy,Hash map for complement
+Hashing,Intersection of Two Arrays,Easy,Hash set intersection
+Hashing,Group Anagrams,Medium,Hash map grouping
+Hashing,Subarray Sum Equals K,Medium,Prefix sum + hash map
+Hashing,Longest Consecutive Sequence,Medium,Hash set approach
+Hashing,4Sum,Medium,Hash map optimization
+Hashing,Contiguous Array,Medium,Prefix sum technique
+Hashing,Random Pick with Blacklist,Medium,Hash map mapping
+Hashing,Longest Substring with At Most K Distinct,Hard,Sliding window + hash map
+Hashing,Count of Range Sum,Hard,Merge sort + hash map
+Hashing,Design HashMap,Hard,Complete implementation
+Trees & BST,Binary Tree Representation,Basic,Node structure
+Trees & BST,Inorder Traversal,Basic,Left-Root-Right
+Trees & BST,Preorder Traversal,Basic,Root-Left-Right
+Trees & BST,Postorder Traversal,Basic,Left-Right-Root
+Trees & BST,Level Order Traversal,Easy,BFS traversal
+Trees & BST,Maximum Depth,Easy,Height calculation
+Trees & BST,Symmetric Tree,Easy,Mirror check
+Trees & BST,Invert Binary Tree,Easy,Swap children
+Trees & BST,Same Tree,Easy,Tree comparison
+Trees & BST,Path Sum,Easy,Root to leaf path
+Trees & BST,Minimum Depth,Easy,Shortest path to leaf
+Trees & BST,Binary Tree Zigzag Traversal,Medium,Level order variant
+Trees & BST,Construct Tree from Inorder/Preorder,Medium,Tree construction
+Trees & BST,Validate BST,Medium,BST property check
+Trees & BST,Lowest Common Ancestor (BST),Medium,LCA in BST
+Trees & BST,Lowest Common Ancestor (Binary Tree),Medium,LCA in tree
+Trees & BST,Kth Smallest in BST,Medium,Inorder traversal
+Trees & BST,Binary Tree Right Side View,Medium,Level order variant
+Trees & BST,Count Complete Tree Nodes,Medium,Binary search on tree
+Trees & BST,Flatten Tree to Linked List,Medium,Tree modification
+Trees & BST,Populating Next Right Pointers,Medium,Level linking
+Trees & BST,Path Sum II,Medium,All root to leaf paths
+Trees & BST,Sum Root to Leaf Numbers,Medium,Path calculation
+Trees & BST,Binary Tree from Inorder/Postorder,Medium,Tree construction
+Trees & BST,Unique BST II,Medium,Generate all BSTs
+Trees & BST,Diameter of Binary Tree,Medium,Longest path
+Trees & BST,Balanced Binary Tree,Medium,Balance check
+Trees & BST,Binary Tree Maximum Path Sum,Hard,Complex path sum
+Trees & BST,Serialize and Deserialize Tree,Hard,Tree encoding
+Trees & BST,Recover BST,Hard,Fix swapped nodes
+Trees & BST,Vertical Order Traversal,Hard,Complex traversal
+Trees & BST,Binary Tree Cameras,Hard,Greedy on trees
+Trees & BST,Distribute Coins in Binary Tree,Hard,Tree DP
+Trees & BST,All Nodes Distance K,Hard,Graph conversion
+Trees & BST,Morris Traversal,Hard,O(1) space traversal
+Graphs,Graph Representation (Adjacency Matrix),Basic,2D array representation
+Graphs,Graph Representation (Adjacency List),Basic,List representation
+Graphs,BFS Traversal,Basic,Breadth-first search
+Graphs,DFS Traversal,Basic,Depth-first search
+Graphs,Number of Islands,Easy,DFS/BFS on grid
+Graphs,Clone Graph,Easy,Graph cloning
+Graphs,Find if Path Exists,Easy,Simple graph traversal
+Graphs,Course Schedule,Medium,Topological sort - cycle detection
+Graphs,Course Schedule II,Medium,Topological sort ordering
+Graphs,Pacific Atlantic Water Flow,Medium,Multi-source BFS/DFS
+Graphs,Number of Connected Components,Medium,Union-Find or DFS
+Graphs,Graph Valid Tree,Medium,Cycle detection + connectivity
+Graphs,Surrounded Regions,Medium,DFS/BFS from boundary
+Graphs,Word Ladder,Medium,BFS shortest path
+Graphs,Minimum Height Trees,Medium,Topological sort variant
+Graphs,Shortest Path in Binary Matrix,Medium,BFS in matrix
+Graphs,Network Delay Time,Medium,Dijkstra's algorithm
+Graphs,Cheapest Flights Within K Stops,Medium,Bellman-Ford variant
+Graphs,Find Eventual Safe States,Medium,Topological sort
+Graphs,All Paths from Source to Target,Medium,DFS backtracking
+Graphs,Word Ladder II,Hard,BFS + backtracking
+Graphs,Alien Dictionary,Hard,Topological sort
+Graphs,Critical Connections,Hard,Tarjan's algorithm
+Graphs,Strongly Connected Components,Hard,Kosaraju's algorithm
+Graphs,Minimum Spanning Tree,Hard,Kruskal's or Prim's
+Graphs,Shortest Path (All Pairs),Hard,Floyd-Warshall
+Graphs,Traveling Salesman Problem,Hard,DP with bitmask
+Graphs,Maximum Flow,Hard,Ford-Fulkerson
+Graphs,Bipartite Graph Matching,Hard,Hungarian algorithm
+Graphs,Minimum Cost to Connect Cities,Hard,MST variant
+Recursion & Backtracking,Factorial,Basic,Simple recursion
+Recursion & Backtracking,Fibonacci,Basic,Classic recursion
+Recursion & Backtracking,Power of N,Basic,Recursive exponentiation
+Recursion & Backtracking,Print N to 1,Basic,Basic recursion
+Recursion & Backtracking,Sum of Digits,Basic,Digit recursion
+Recursion & Backtracking,Tower of Hanoi,Easy,Classic problem
+Recursion & Backtracking,Generate Parentheses,Easy,Backtracking
+Recursion & Backtracking,Subsets,Medium,Powerset generation
+Recursion & Backtracking,Subsets II,Medium,Duplicates handling
+Recursion & Backtracking,Permutations,Medium,Generate all permutations
+Recursion & Backtracking,Permutations II,Medium,Duplicates handling
+Recursion & Backtracking,Combination Sum,Medium,Backtracking with repetition
+Recursion & Backtracking,Combination Sum II,Medium,No repetition
+Recursion & Backtracking,Letter Combinations Phone,Medium,Backtracking mapping
+Recursion & Backtracking,Palindrome Partitioning,Medium,String backtracking
+Recursion & Backtracking,Word Search,Medium,2D backtracking
+Recursion & Backtracking,Generate All Binary Strings,Medium,Binary generation
+Recursion & Backtracking,N-Queens,Hard,Classic backtracking
+Recursion & Backtracking,N-Queens II,Hard,Count solutions
+Recursion & Backtracking,Sudoku Solver,Hard,Constraint satisfaction
+Recursion & Backtracking,Word Search II,Hard,Trie + backtracking
+Recursion & Backtracking,Remove Invalid Parentheses,Hard,BFS/backtracking
+Recursion & Backtracking,Expression Add Operators,Hard,Complex backtracking
+Recursion & Backtracking,Regular Expression Matching,Hard,Pattern matching
+Dynamic Programming,Fibonacci Number,Basic,Basic DP - memoization
+Dynamic Programming,Climbing Stairs,Basic,1D DP
+Dynamic Programming,Min Cost Climbing Stairs,Basic,Choice DP
+Dynamic Programming,Nth Tribonacci Number,Basic,DP with 3 states
+Dynamic Programming,House Robber,Easy,Linear DP
+Dynamic Programming,House Robber II,Easy,Circular array DP
+Dynamic Programming,Delete and Earn,Easy,House robber variant
+Dynamic Programming,Decode Ways,Easy,String DP
+Dynamic Programming,Unique Paths,Easy,Grid DP
+Dynamic Programming,Unique Paths II,Easy,Grid DP with obstacles
+Dynamic Programming,Minimum Path Sum,Easy,Grid DP
+Dynamic Programming,Longest Common Subsequence,Medium,2D DP
+Dynamic Programming,Longest Increasing Subsequence,Medium,LIS - O(n²) and O(n log n)
+Dynamic Programming,Edit Distance,Medium,String DP
+Dynamic Programming,Distinct Subsequences,Medium,String matching DP
+Dynamic Programming,Interleaving String,Medium,2D string DP
+Dynamic Programming,Shortest Common Supersequence,Medium,LCS variant
+Dynamic Programming,0/1 Knapsack,Medium,Classic knapsack
+Dynamic Programming,Partition Equal Subset Sum,Medium,Subset sum variant
+Dynamic Programming,Target Sum,Medium,Knapsack with +/-
+Dynamic Programming,Coin Change,Medium,Unbounded knapsack
+Dynamic Programming,Coin Change II,Medium,Count combinations
+Dynamic Programming,Ones and Zeroes,Medium,2D knapsack
+Dynamic Programming,Last Stone Weight II,Medium,Minimize difference
+Dynamic Programming,Longest Palindromic Substring,Medium,Expand or DP
+Dynamic Programming,Palindromic Substrings,Medium,Count palindromes
+Dynamic Programming,Longest Palindromic Subsequence,Medium,Interval DP
+Dynamic Programming,Minimum Insertions Palindrome,Medium,LPS variant
+Dynamic Programming,Burst Balloons,Medium,Interval DP
+Dynamic Programming,Remove Boxes,Medium,Complex interval DP
+Dynamic Programming,Maximal Square,Medium,2D DP on grid
+Dynamic Programming,Count Square Submatrices,Medium,DP count
+Dynamic Programming,Dungeon Game,Medium,Reverse DP
+Dynamic Programming,Triangle,Medium,Top-down DP
+Dynamic Programming,Cherry Pickup,Medium,2 paths DP
+Dynamic Programming,Best Time to Buy Sell Stock III,Hard,Multiple transactions
+Dynamic Programming,Best Time to Buy Sell Stock IV,Hard,K transactions
+Dynamic Programming,Word Break II,Hard,DP + backtracking
+Dynamic Programming,Regular Expression Matching,Hard,String DP
+Dynamic Programming,Wildcard Matching,Hard,Pattern DP
+Dynamic Programming,Scramble String,Hard,3D DP
+Dynamic Programming,Distinct Subsequences,Hard,Count DP
+Dynamic Programming,Longest Valid Parentheses,Hard,String DP
+Dynamic Programming,Maximum Rectangle,Hard,Histogram DP
+Dynamic Programming,Maximal Rectangle,Hard,2D DP
+Dynamic Programming,Russian Doll Envelopes,Hard,2D LIS
+Dynamic Programming,Minimum Window Subsequence,Hard,2D string DP
+Dynamic Programming,Palindrome Partitioning II,Hard,Interval DP
+Dynamic Programming,Word Break,Hard,Trie + DP
+Dynamic Programming,Arithmetic Slices II,Hard,Subsequence DP
+Dynamic Programming,Frog Jump,Hard,DP with hash map
+Dynamic Programming,Split Array Largest Sum,Hard,Binary search + DP
+Dynamic Programming,Paint House III,Hard,3D DP
+Dynamic Programming,Matrix Chain Multiplication,Hard,Interval DP
+Dynamic Programming,Egg Drop Problem,Hard,Binary search + DP
+Sorting & Searching,Bubble Sort,Basic,O(n²) sorting
+Sorting & Searching,Selection Sort,Basic,O(n²) sorting
+Sorting & Searching,Insertion Sort,Basic,O(n²) sorting
+Sorting & Searching,Linear Search,Basic,O(n) search
+Sorting & Searching,Binary Search,Basic,O(log n) search
+Sorting & Searching,Merge Sort,Easy,O(n log n) divide & conquer
+Sorting & Searching,Quick Sort,Easy,O(n log n) average
+Sorting & Searching,Heap Sort,Easy,O(n log n) using heap
+Sorting & Searching,Counting Sort,Medium,O(n+k) non-comparison
+Sorting & Searching,Radix Sort,Medium,O(d*(n+k))
+Sorting & Searching,Bucket Sort,Medium,Distribution sort
+Sorting & Searching,First/Last Position in Sorted,Medium,Binary search variant
+Sorting & Searching,Search in Rotated Array,Medium,Modified binary search
+Sorting & Searching,Find Peak Element,Medium,Binary search
+Sorting & Searching,Search 2D Matrix,Medium,2D binary search
+Sorting & Searching,Kth Largest Element,Medium,Quick select
+Sorting & Searching,Top K Frequent Elements,Medium,Quick select or heap
+Sorting & Searching,Find Minimum in Rotated Array,Medium,Binary search
+Sorting & Searching,Median of Two Sorted Arrays,Hard,Binary search
+Sorting & Searching,Find K-th Smallest Pair,Hard,Binary search on answer
+Sorting & Searching,Split Array Largest Sum,Hard,Binary search + greedy
+Sorting & Searching,Aggressive Cows,Hard,Binary search optimization
+Greedy Algorithms,Activity Selection,Basic,Interval scheduling
+Greedy Algorithms,Fractional Knapsack,Basic,Greedy choice
+Greedy Algorithms,Coin Change (Greedy),Basic,Greedy coin selection
+Greedy Algorithms,Jump Game,Medium,Greedy reachability
+Greedy Algorithms,Jump Game II,Medium,Minimum jumps
+Greedy Algorithms,Gas Station,Medium,Circular array greedy
+Greedy Algorithms,Candy,Medium,Two-pass greedy
+Greedy Algorithms,Non-overlapping Intervals,Medium,Interval scheduling
+Greedy Algorithms,Minimum Number of Arrows,Medium,Interval problem
+Greedy Algorithms,Partition Labels,Medium,Interval merging
+Greedy Algorithms,Task Scheduler,Medium,Greedy scheduling
+Greedy Algorithms,Reorganize String,Medium,Greedy character placement
+Greedy Algorithms,Huffman Coding,Hard,Optimal prefix codes
+Greedy Algorithms,Job Sequencing,Hard,Deadline scheduling
+Greedy Algorithms,Maximum Profit Job Scheduling,Hard,DP + greedy
+Greedy Algorithms,IPO,Hard,Two heaps greedy
+Bit Manipulation,Check if Bit is Set,Basic,AND operation
+Bit Manipulation,Set a Bit,Basic,OR operation
+Bit Manipulation,Clear a Bit,Basic,AND with NOT
+Bit Manipulation,Toggle a Bit,Basic,XOR operation
+Bit Manipulation,Count Set Bits,Basic,Brian Kernighan's algorithm
+Bit Manipulation,Power of Two,Easy,Single bit check
+Bit Manipulation,Number of 1 Bits,Easy,Hamming weight
+Bit Manipulation,Reverse Bits,Easy,Bit manipulation
+Bit Manipulation,Single Number,Easy,XOR property
+Bit Manipulation,Missing Number,Easy,XOR technique
+Bit Manipulation,Single Number II,Medium,Bit counting
+Bit Manipulation,Single Number III,Medium,Two unique numbers
+Bit Manipulation,Bitwise AND of Range,Medium,Common prefix
+Bit Manipulation,Sum of Two Integers,Medium,Addition without +
+Bit Manipulation,Divide Two Integers,Medium,Division using bits
+Bit Manipulation,Gray Code,Medium,Binary to gray
+Bit Manipulation,Maximum XOR of Two Numbers,Medium,Trie + bit
+Bit Manipulation,Subsets,Medium,Bit masking
+Bit Manipulation,Find Duplicate Number,Medium,Bit manipulation
+Bit Manipulation,Maximum XOR Subarray,Hard,Trie optimization
+Bit Manipulation,Count Different Bit Characters,Hard,Complex bit logic
+Bit Manipulation,Minimum XOR Sum,Hard,DP with bitmask
+Two Pointers & Sliding Window,Two Sum (Sorted),Basic,Two pointer on sorted
+Two Pointers & Sliding Window,Remove Duplicates,Basic,In-place modification
+Two Pointers & Sliding Window,Move Zeroes,Basic,Two pointer swap
+Two Pointers & Sliding Window,Reverse String,Easy,Two pointer
+Two Pointers & Sliding Window,Valid Palindrome,Easy,Two pointer check
+Two Pointers & Sliding Window,Container With Most Water,Medium,Two pointer greedy
+Two Pointers & Sliding Window,Three Sum,Medium,Sorted + two pointer
+Two Pointers & Sliding Window,Three Sum Closest,Medium,Optimization
+Two Pointers & Sliding Window,Four Sum,Medium,Extended technique
+Two Pointers & Sliding Window,Longest Substring No Repeat,Medium,Sliding window
+Two Pointers & Sliding Window,Minimum Size Subarray Sum,Medium,Sliding window
+Two Pointers & Sliding Window,Longest Repeating Character,Medium,Sliding window
+Two Pointers & Sliding Window,Permutation in String,Medium,Sliding window
+Two Pointers & Sliding Window,Find All Anagrams,Medium,Sliding window
+Two Pointers & Sliding Window,Fruits Into Baskets,Medium,Sliding window variant
+Two Pointers & Sliding Window,Minimum Window Substring,Hard,Sliding window + hash
+Two Pointers & Sliding Window,Substring Concatenation Words,Hard,Complex sliding window
+Two Pointers & Sliding Window,Sliding Window Maximum,Hard,Deque technique
+Two Pointers & Sliding Window,Subarrays with K Different,Hard,Sliding window count
+Mathematical Problems,GCD (Euclidean),Basic,Greatest common divisor
+Mathematical Problems,LCM,Basic,Least common multiple
+Mathematical Problems,Prime Check,Basic,Primality test
+Mathematical Problems,Factorial,Basic,Multiplication sequence
+Mathematical Problems,Fibonacci,Basic,Number sequence
+Mathematical Problems,Power of N,Easy,Exponentiation
+Mathematical Problems,Sqrt(x),Easy,Binary search
+Mathematical Problems,Happy Number,Easy,Cycle detection
+Mathematical Problems,Sieve of Eratosthenes,Medium,Prime generation
+Mathematical Problems,Modular Exponentiation,Medium,Fast power
+Mathematical Problems,Catalan Numbers,Medium,Combinatorics
+Mathematical Problems,Pascal's Triangle,Medium,Combinatorics
+Mathematical Problems,Valid Perfect Square,Medium,Binary search
+Mathematical Problems,Ugly Number II,Medium,DP approach
+Mathematical Problems,Count Primes,Medium,Sieve algorithm
+Mathematical Problems,Rotate Function,Medium,Mathematical observation
+Mathematical Problems,Super Pow,Hard,Modular arithmetic
+Mathematical Problems,Nth Digit,Hard,Pattern recognition
+Mathematical Problems,Max Points on Line,Hard,Geometry + hash
+Mathematical Problems,Poor Pigs,Hard,Information theory
+Tries,Trie Implementation,Basic,"Insert, search, delete"
+Tries,Prefix Search,Basic,StartsWith operation
+Tries,Implement Trie,Easy,Basic trie operations
+Tries,Add and Search Word,Medium,Trie with wildcard
+Tries,Design Add Search Words DS,Medium,Trie + DFS
+Tries,Replace Words,Medium,Dictionary trie
+Tries,Map Sum Pairs,Medium,Trie with values
+Tries,Longest Word in Dictionary,Medium,Trie traversal
+Tries,Maximum XOR,Medium,Trie for bits
+Tries,Word Search II,Hard,Trie + backtracking
+Tries,Palindrome Pairs,Hard,Trie optimization
+Tries,Prefix and Suffix Search,Hard,Combined trie
+Tries,Stream of Characters,Hard,Reverse trie
+Segment Tree & Fenwick Tree,Segment Tree Construction,Basic,Build tree
+Segment Tree & Fenwick Tree,Range Query,Basic,Query operation
+Segment Tree & Fenwick Tree,Point Update,Basic,Update operation
+Segment Tree & Fenwick Tree,Fenwick Tree (BIT),Easy,Binary indexed tree
+Segment Tree & Fenwick Tree,Range Sum Query Mutable,Medium,Segment tree application
+Segment Tree & Fenwick Tree,Range Minimum Query,Medium,Segment tree for min
+Segment Tree & Fenwick Tree,Count of Smaller After Self,Medium,Fenwick tree
+Segment Tree & Fenwick Tree,Range Addition,Medium,Lazy propagation
+Segment Tree & Fenwick Tree,Count of Range Sum,Hard,Merge sort tree
+Segment Tree & Fenwick Tree,Range Module,Hard,Interval tree
+Segment Tree & Fenwick Tree,Falling Squares,Hard,Coordinate compression
+Segment Tree & Fenwick Tree,Rectangle Area II,Hard,Sweep line + segment tree
+Union-Find,Union-Find Implementation,Basic,Union and find operations
+Union-Find,Path Compression,Basic,Optimization technique
+Union-Find,Union by Rank,Basic,Balance optimization
+Union-Find,Number of Connected Components,Medium,Graph connectivity
+Union-Find,Graph Valid Tree,Medium,Cycle detection
+Union-Find,Redundant Connection,Medium,Find cycle edge
+Union-Find,Accounts Merge,Medium,Group merging
+Union-Find,Most Stones Removed,Medium,Connected components
+Union-Find,Regions Cut by Slashes,Medium,Grid union-find
+Union-Find,Number of Islands II,Hard,Dynamic connectivity
+Union-Find,Smallest String With Swaps,Hard,Union-find + sorting
+Union-Find,Minimize Malware Spread,Hard,Component analysis
+Union-Find,Checking Existence of Edge,Hard,Path queries
+Advanced Trees,AVL Tree Insertion,Medium,Self-balancing BST
+Advanced Trees,AVL Tree Deletion,Medium,Rotation operations
+Advanced Trees,Red-Black Tree Insert,Medium,Coloring + rotation
+Advanced Trees,B-Tree Operations,Medium,Multi-way search tree
+Advanced Trees,Red-Black Tree Delete,Hard,Complex rebalancing
+Advanced Trees,Splay Tree Operations,Hard,Self-adjusting BST
+Advanced Trees,Treap Implementation,Hard,Randomized BST
+String Algorithms,Naive Pattern Matching,Basic,Brute force search
+String Algorithms,String Hashing,Basic,Hash function
+String Algorithms,KMP Algorithm,Medium,Pattern matching - O(n+m)
+String Algorithms,Rabin-Karp Algorithm,Medium,Rolling hash
+String Algorithms,Z-Algorithm,Medium,Linear pattern matching
+String Algorithms,Manacher's Algorithm,Medium,Longest palindrome O(n)
+String Algorithms,Aho-Corasick Algorithm,Hard,Multiple pattern matching
+String Algorithms,Suffix Array,Hard,Text indexing
+String Algorithms,Suffix Tree,Hard,Advanced text structure
+String Algorithms,Longest Common Extension,Hard,String queries
+Advanced Graph Algorithms,Kruskal's Algorithm,Medium,Minimum spanning tree
+Advanced Graph Algorithms,Prim's Algorithm,Medium,MST with heap
+Advanced Graph Algorithms,Dijkstra's Algorithm,Medium,Shortest path
+Advanced Graph Algorithms,Bellman-Ford Algorithm,Medium,Negative weights
+Advanced Graph Algorithms,Floyd-Warshall,Medium,All pairs shortest path
+Advanced Graph Algorithms,Topological Sort (Kahn),Medium,BFS approach
+Advanced Graph Algorithms,Topological Sort (DFS),Medium,DFS approach
+Advanced Graph Algorithms,Detect Cycle (Directed),Medium,DFS coloring
+Advanced Graph Algorithms,Detect Cycle (Undirected),Medium,DFS or Union-Find
+Advanced Graph Algorithms,Bipartite Check,Medium,Graph coloring
+Advanced Graph Algorithms,Tarjan's SCC,Hard,Strongly connected components
+Advanced Graph Algorithms,Kosaraju's Algorithm,Hard,SCC alternative
+Advanced Graph Algorithms,Articulation Points,Hard,Cut vertices
+Advanced Graph Algorithms,Bridges in Graph,Hard,Cut edges
+Advanced Graph Algorithms,Eulerian Path,Hard,Path covering all edges
+Advanced Graph Algorithms,Hamiltonian Path,Hard,Path visiting all vertices
+Advanced Graph Algorithms,Ford-Fulkerson,Hard,Maximum flow
+Advanced Graph Algorithms,Edmonds-Karp,Hard,Max flow BFS
+Advanced Graph Algorithms,Dinic's Algorithm,Hard,Faster max flow
+Advanced Graph Algorithms,Hungarian Algorithm,Hard,Bipartite matching
+Advanced Graph Algorithms,Hopcroft-Karp,Hard,Maximum bipartite matching
+Advanced Graph Algorithms,Johnson's Algorithm,Hard,All pairs with reweighting
+Design Problems,LRU Cache,Medium,Doubly LL + hash map
+Design Problems,LFU Cache,Medium,Multiple data structures
+Design Problems,Design HashMap,Medium,Hash table implementation
+Design Problems,Design HashSet,Medium,Set implementation
+Design Problems,Min Stack,Medium,Stack with min operation
+Design Problems,Design Circular Queue,Medium,Array-based queue
+Design Problems,Design Circular Deque,Medium,Array-based deque
+Design Problems,Design Browser History,Medium,Doubly linked list
+Design Problems,Design Underground System,Medium,Hash map tracking
+Design Problems,Time-Based Key-Value Store,Medium,Binary search + hash
+Design Problems,All O(1) Data Structure,Hard,Combined structures
+Design Problems,Design Skip List,Hard,Probabilistic structure
+Design Problems,Design In-Memory File System,Hard,Tree + hash map
+Design Problems,Design Search Autocomplete,Hard,Trie + heap
+Matrix Problems,Matrix Transpose,Basic,Swap elements
+Matrix Problems,Matrix Addition,Basic,Element-wise operation
+Matrix Problems,Matrix Multiplication,Basic,O(n³) operation
+Matrix Problems,Rotate Matrix 90 Degrees,Medium,In-place rotation
+Matrix Problems,Spiral Matrix,Medium,Boundary traversal
+Matrix Problems,Search in 2D Matrix,Medium,Binary search
+Matrix Problems,Diagonal Traverse,Medium,Diagonal pattern
+Matrix Problems,Kth Smallest in Sorted Matrix,Medium,Binary search or heap
+Matrix Problems,Valid Sudoku,Medium,Constraint checking
+Matrix Problems,Median in Row-wise Sorted Matrix,Hard,Binary search
+Matrix Problems,Largest Rectangle in Matrix,Hard,Histogram technique
+DP on Trees,House Robber III,Medium,Tree DP
+DP on Trees,Binary Tree Cameras,Hard,Greedy on trees
+DP on Trees,Longest Path in Tree,Hard,Rerooting technique
+DP on Graphs,Cheapest Flights K Stops,Medium,Graph DP
+DP on Graphs,Path with Maximum Probability,Medium,Modified Dijkstra
+Digit DP,Count Numbers with Unique Digits,Medium,Combinatorics
+Digit DP,Numbers at Most N Given Digit Set,Hard,Digit DP
+Bitmask DP,Shortest Path Visiting All Nodes,Hard,TSP variant
+Bitmask DP,Minimum Cost to Connect Cities,Hard,Steiner tree
+Geometry,Distance Between Points,Basic,Euclidean distance
+Geometry,Check Collinear Points,Basic,Slope comparison
+Geometry,Convex Hull,Medium,Graham scan
+Geometry,Line Intersection,Medium,Computational geometry
+Geometry,Rectangle Overlap,Medium,Coordinate comparison
+Geometry,Max Points on a Line,Hard,Hash map + slope
+Geometry,Closest Pair of Points,Hard,Divide and conquer
+Geometry,Minimum Area Rectangle,Hard,Hash map geometry
+Game Theory,Nim Game,Easy,Mathematical pattern
+Game Theory,Stone Game,Medium,DP game theory
+Game Theory,Predict the Winner,Medium,Minimax DP
+Game Theory,Stone Game II,Hard,Complex DP
+Game Theory,Optimal Strategy Game,Hard,Game tree DP
+Divide & Conquer,Merge Sort,Basic,Classic divide & conquer
+Divide & Conquer,Quick Sort,Basic,Randomized D&C
+Divide & Conquer,Binary Search,Basic,Search D&C
+Divide & Conquer,Majority Element,Medium,Boyer-Moore or D&C
+Divide & Conquer,Kth Largest Element,Medium,Quick select
+Divide & Conquer,Different Ways to Add Parentheses,Medium,Expression parsing
+Divide & Conquer,Search 2D Matrix II,Medium,2D search
+Divide & Conquer,Count of Smaller After Self,Hard,Merge sort variant
+Divide & Conquer,Reverse Pairs,Hard,Modified merge sort
+Divide & Conquer,Count of Range Sum,Hard,Merge sort tree
