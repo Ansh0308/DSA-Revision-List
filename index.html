@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DSA Revision To-Do List</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -886,12 +887,13 @@
         <div class="controls-section">
             <div class="control-group">
                 <label for="searchInput">Search Questions</label>
-                <input type="text" id="searchInput" placeholder="Search by name or algorithm...">
+                <input type="text" id="searchInput" placeholder="Search by problem or topic...">
             </div>
 
             <div class="control-group">
                 <label for="sortBy">Sort By</label>
                 <select id="sortBy">
+                    <option value="sheet-order" selected>Sheet Order + Difficulty</option>
                     <option value="topic-asc">Topic (A-Z)</option>
                     <option value="topic-desc">Topic (Z-A)</option>
                     <option value="difficulty-asc">Difficulty (Basic → Hard)</option>
@@ -1028,6 +1030,7 @@
             let allProblems = [];
             let groupedData = {};
             let filteredData = {};
+            let topicOrder = [];
             let activeDifficulties = new Set(['Basic', 'Easy', 'Medium', 'Hard']);
             let searchTerm = '';
             let showFavoritesOnly = false;
@@ -1129,8 +1132,8 @@
                     const filtered = groupedData[topic].filter(problem => {
                         const matchesDifficulty = activeDifficulties.has(problem['Difficulty']);
                         const matchesSearch = searchTerm === '' || 
-                            problem['Problem Name'].toLowerCase().includes(searchTerm) ||
-                            problem['Algorithm/Technique/Description'].toLowerCase().includes(searchTerm) ||
+                            getProblemName(problem).toLowerCase().includes(searchTerm) ||
+                            getProblemDescription(problem).toLowerCase().includes(searchTerm) ||
                             topic.toLowerCase().includes(searchTerm);
                         const matchesFavorite = !showFavoritesOnly || favorites.includes(getProblemId(topic, problem));
                         
@@ -1151,19 +1154,24 @@
             }
 
             function sortData(data, sortBy) {
-                const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
                 const topics = Object.keys(data);
 
                 // First, sort problems within each topic based on sortBy
                 topics.forEach(topic => {
                     if (sortBy === 'name-asc') {
-                        data[topic].sort((a, b) => a['Problem Name'].localeCompare(b['Problem Name']));
+                        data[topic].sort((a, b) => getProblemName(a).localeCompare(getProblemName(b)));
                     } else if (sortBy === 'name-desc') {
-                        data[topic].sort((a, b) => b['Problem Name'].localeCompare(a['Problem Name']));
-                    } else if (sortBy === 'difficulty-asc') {
-                        data[topic].sort((a, b) => (difficultyOrder[a['Difficulty']] || 0) - (difficultyOrder[b['Difficulty']] || 0));
+                        data[topic].sort((a, b) => getProblemName(b).localeCompare(getProblemName(a)));
+                    } else if (sortBy === 'sheet-order' || sortBy === 'difficulty-asc') {
+                        data[topic].sort((a, b) => {
+                            const difficultyCompare = getDifficultyRank(a['Difficulty']) - getDifficultyRank(b['Difficulty']);
+                            return difficultyCompare || (a.__rowOrder || 0) - (b.__rowOrder || 0);
+                        });
                     } else if (sortBy === 'difficulty-desc') {
-                        data[topic].sort((a, b) => (difficultyOrder[b['Difficulty']] || 0) - (difficultyOrder[a['Difficulty']] || 0));
+                        data[topic].sort((a, b) => {
+                            const difficultyCompare = getDifficultyRank(b['Difficulty']) - getDifficultyRank(a['Difficulty']);
+                            return difficultyCompare || (a.__rowOrder || 0) - (b.__rowOrder || 0);
+                        });
                     } else if (sortBy === 'progress') {
                         data[topic].sort((a, b) => {
                             const aCompleted = loadState(getProblemId(topic, a)) ? 1 : 0;
@@ -1174,22 +1182,12 @@
                 });
 
                 // Then sort topics
-                if (sortBy === 'topic-asc') {
+                if (sortBy === 'sheet-order' || sortBy === 'difficulty-asc' || sortBy === 'difficulty-desc') {
+                    topics.sort((a, b) => getTopicRank(a) - getTopicRank(b) || a.localeCompare(b));
+                } else if (sortBy === 'topic-asc') {
                     topics.sort((a, b) => a.localeCompare(b));
                 } else if (sortBy === 'topic-desc') {
                     topics.sort((a, b) => b.localeCompare(a));
-                } else if (sortBy === 'difficulty-asc') {
-                    topics.sort((a, b) => {
-                        const minDiffA = Math.min(...data[a].map(p => difficultyOrder[p['Difficulty']] || 0));
-                        const minDiffB = Math.min(...data[b].map(p => difficultyOrder[p['Difficulty']] || 0));
-                        return minDiffA - minDiffB;
-                    });
-                } else if (sortBy === 'difficulty-desc') {
-                    topics.sort((a, b) => {
-                        const maxDiffA = Math.max(...data[a].map(p => difficultyOrder[p['Difficulty']] || 0));
-                        const maxDiffB = Math.max(...data[b].map(p => difficultyOrder[p['Difficulty']] || 0));
-                        return maxDiffB - maxDiffA;
-                    });
                 } else if (sortBy === 'progress') {
                     topics.sort((a, b) => {
                         const completedA = data[a].filter(p => loadState(getProblemId(a, p))).length;
@@ -1247,23 +1245,81 @@
             }
 
             function getProblemId(topic, problem) {
-                return STORAGE_PREFIX + topic.replace(/[^a-zA-Z0-9]/g, '-') + '-' + problem['Problem Name'].replace(/[^a-zA-Z0-9]/g, '-');
+                return STORAGE_PREFIX + topic.replace(/[^a-zA-Z0-9]/g, '-') + '-' + getProblemName(problem).replace(/[^a-zA-Z0-9]/g, '-');
             }
 
-            // Load and process CSV
-            async function loadAndProcessCSV() {
+            function getDifficultyRank(difficulty) {
+                const difficultyOrder = { 'Basic': 0, 'Easy': 1, 'Medium': 2, 'Hard': 3 };
+                return difficultyOrder[difficulty] ?? 99;
+            }
+
+            function getTopicRank(topic) {
+                const index = topicOrder.indexOf(topic);
+                return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+            }
+
+            function getProblemTopic(problem) {
+                return problem['Data Structure/Topic'] || problem['Topic'] || '';
+            }
+
+            function getProblemName(problem) {
+                return problem['Problem Name'] || problem['Problem'] || problem['Question'] || '';
+            }
+
+            function getProblemDescription(problem) {
+                return problem['Algorithm/Technique/Description'] || problem['Description'] || '';
+            }
+
+            function normalizeProblem(rawProblem, sourceSheet, rowOrder) {
+                const topic = (rawProblem['Topic'] || rawProblem['Data Structure/Topic'] || '').toString().trim();
+                const difficulty = (rawProblem['Difficulty'] || '').toString().trim();
+                const problemName = (rawProblem['Problem Name'] || rawProblem['Problem'] || rawProblem['Question'] || '').toString().trim();
+                const description = (rawProblem['Algorithm/Technique/Description'] || rawProblem['Description'] || '').toString().trim();
+
+                if (!topic || !difficulty || !problemName) return null;
+
+                return {
+                    'Data Structure/Topic': topic,
+                    'Problem Name': problemName,
+                    'Difficulty': difficulty,
+                    'Algorithm/Technique/Description': description,
+                    'Source Sheet': sourceSheet || rawProblem['Source Sheet'] || '',
+                    __rowOrder: rowOrder
+                };
+            }
+
+            // Load and process the full Excel workbook
+            async function loadAndProcessWorkbook() {
                 try {
-                    const response = await fetch('Comprehensive_DSA_Questions_Basic_to_Advanced.csv');
+                    if (!window.XLSX) {
+                        throw new Error('Excel parser did not load. Please check your internet connection and refresh.');
+                    }
+
+                    const response = await fetch('DSA_Combined_Sheet.xlsx');
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
                     }
-                    const csvText = await response.text();
-                    allProblems = parseCSV(csvText);
+
+                    const workbookData = await response.arrayBuffer();
+                    const workbook = XLSX.read(workbookData, { type: 'array' });
+                    let rowOrder = 0;
+
+                    allProblems = workbook.SheetNames.flatMap(sheetName => {
+                        const worksheet = workbook.Sheets[sheetName];
+                        const rows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+                        return rows
+                            .map(row => normalizeProblem(row, sheetName, rowOrder++))
+                            .filter(Boolean);
+                    });
                     
                     const customProblems = loadCustomProblems();
-                    allProblems = [...allProblems, ...customProblems];
+                    const normalizedCustomProblems = customProblems
+                        .map((problem, index) => normalizeProblem(problem, problem['Source Sheet'] || 'Custom', rowOrder + index))
+                        .filter(Boolean);
+                    allProblems = [...allProblems, ...normalizedCustomProblems];
                     
                     groupedData = groupDataByTopic(allProblems);
+                    topicOrder = getTopicsInSheetOrder(allProblems);
                     
                     topicsContainer.innerHTML = '';
                     applyFiltersAndSort();
@@ -1271,35 +1327,19 @@
                     populateTopicSelect();
 
                 } catch (error) {
-                    console.error('Error loading CSV:', error);
+                    console.error('Error loading workbook:', error);
                     topicsContainer.innerHTML = `
                         <div class="text-center text-red-400 p-8 bg-gray-800 rounded-lg border border-red-700">
                             <p><strong>Error:</strong> Could not load questions.</p>
-                            <p class="text-sm mt-2">Please make sure the CSV file is available.</p>
+                            <p class="text-sm mt-2">Please make sure DSA_Combined_Sheet.xlsx is available and refresh the page.</p>
                         </div>
                     `;
                 }
             }
 
-            function parseCSV(text) {
-                const lines = text.trim().split('\n');
-                if (lines.length === 0) return [];
-
-                const headers = lines.shift().split(',').map(h => h.replace(/^\uFEFF/, '').trim());
-
-                return lines.map(line => {
-                    const values = line.split(',');
-                    const obj = {};
-                    headers.forEach((header, index) => {
-                        obj[header] = values[index] ? values[index].trim() : '';
-                    });
-                    return obj;
-                });
-            }
-
             function groupDataByTopic(problems) {
                 return problems.reduce((acc, problem) => {
-                    const topic = problem['Data Structure/Topic'];
+                    const topic = getProblemTopic(problem);
                     if (!topic) return acc;
 
                     if (!acc[topic]) {
@@ -1310,8 +1350,18 @@
                 }, {});
             }
 
+            function getTopicsInSheetOrder(problems) {
+                return problems.reduce((topics, problem) => {
+                    const topic = getProblemTopic(problem);
+                    if (topic && !topics.includes(topic)) {
+                        topics.push(topic);
+                    }
+                    return topics;
+                }, []);
+            }
+
             function populateTopicSelect() {
-                const topics = Object.keys(groupedData).sort();
+                const topics = Object.keys(groupedData).sort((a, b) => getTopicRank(a) - getTopicRank(b) || a.localeCompare(b));
                 const currentValue = topicSelect.value;
                 
                 topicSelect.innerHTML = '<option value="">Select or type a topic...</option>';
@@ -1418,11 +1468,12 @@
 
                         const label = document.createElement('label');
                         label.htmlFor = problemId;
-                        label.textContent = problem['Problem Name'];
+                        label.textContent = getProblemName(problem);
                         label.className = 'font-medium text-gray-100 cursor-pointer transition-colors';
 
+                        const problemDescription = getProblemDescription(problem);
                         const description = document.createElement('p');
-                        description.textContent = problem['Algorithm/Technique/Description'];
+                        description.textContent = problemDescription;
                         description.className = 'text-sm text-gray-400 mt-1';
                         
                         const difficulty = problem['Difficulty'];
@@ -1443,7 +1494,9 @@
                         });
 
                         labelContainer.appendChild(label);
-                        labelContainer.appendChild(description);
+                        if (problemDescription) {
+                            labelContainer.appendChild(description);
+                        }
                         
                         liElement.appendChild(checkbox);
                         liElement.appendChild(labelContainer);
@@ -1584,6 +1637,7 @@
                             
                             allProblems = data.problems || [];
                             groupedData = groupDataByTopic(allProblems);
+                            topicOrder = getTopicsInSheetOrder(allProblems);
                             applyFiltersAndSort();
                             updateStats();
                             populateTopicSelect();
@@ -1629,7 +1683,9 @@
                     'Data Structure/Topic': topic,
                     'Problem Name': questionName,
                     'Difficulty': difficulty,
-                    'Algorithm/Technique/Description': description
+                    'Algorithm/Technique/Description': description,
+                    'Source Sheet': 'Custom',
+                    __rowOrder: allProblems.length
                 };
 
                 const customProblems = loadCustomProblems();
@@ -1638,6 +1694,7 @@
 
                 allProblems.push(newProblem);
                 groupedData = groupDataByTopic(allProblems);
+                topicOrder = getTopicsInSheetOrder(allProblems);
                 
                 applyFiltersAndSort();
                 updateStats();
@@ -1672,7 +1729,7 @@
                 }
             });
 
-            loadAndProcessCSV();
+            loadAndProcessWorkbook();
         });
     </script>
 </body>

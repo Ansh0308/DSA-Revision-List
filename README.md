@@ -9,7 +9,7 @@ A beautiful, interactive web application to track and master Data Structures and
 ## ✨ Features
 
 ### 🎯 Core Functionality
-- **Comprehensive DSA Questions**: 100+ pre-loaded questions covering all major data structures and algorithms
+- **Comprehensive DSA Questions**: 674 pre-loaded questions from `DSA_Combined_Sheet.xlsx` covering 13 major data structure and algorithm topics
 - **Progress Tracking**: Real-time progress visualization with animated progress bars
 - **Topic Organization**: Questions organized by data structure/topic with expandable sections
 - **Difficulty Levels**: Questions categorized as Basic, Easy, Medium, and Hard
@@ -72,7 +72,7 @@ A beautiful, interactive web application to track and master Data Structures and
 
 1. **Download the files**:
    - `index.html` - Main application file
-   - `Comprehensive_DSA_Questions_Basic_to_Advanced.csv` - Question database
+   - `DSA_Combined_Sheet.xlsx` - Question database
 
 2. **Place files in the same directory**
 
@@ -176,14 +176,14 @@ A beautiful, interactive web application to track and master Data Structures and
 
 ---
 
-## 📊 CSV Format
+## 📊 Excel Format
 
-The `Comprehensive_DSA_Questions_Basic_to_Advanced.csv` file should have these columns:
+The `DSA_Combined_Sheet.xlsx` workbook is loaded directly by the app. Each worksheet is scanned, so you can keep one combined tab or split problems across multiple tabs. Rows should use these columns:
 
 \`\`\`
-Data Structure/Topic,Problem Name,Difficulty,Algorithm/Technique/Description
-Array,Two Sum,Easy,Hash Map Approach
-Linked List,Reverse Linked List,Medium,Two Pointer Technique
+Topic,Difficulty,Problem Name
+Arrays & Matrix,Easy,Pascal's Triangle I
+Linked List,Medium,Reverse Linked List
 ...
 \`\`\`
 
@@ -192,7 +192,7 @@ Linked List,Reverse Linked List,Medium,Two Pointer Technique
 ## 🔧 Customization
 
 ### Adding More Questions
-1. Edit the CSV file and add new rows
+1. Edit the Excel workbook and add new rows
 2. Refresh the browser to load new questions
 3. Or use the "Add Question" modal for quick additions
 
@@ -233,7 +233,7 @@ Adjust animation durations in the CSS:
 ## 🐛 Troubleshooting
 
 ### Questions not loading?
-- Ensure CSV file is in the same directory as HTML
+- Ensure `DSA_Combined_Sheet.xlsx` is in the same directory as HTML
 - Check browser console for errors (F12)
 - Try refreshing the page
 
@@ -316,7 +316,7 @@ For issues or questions:
 
 ## 🎯 Quick Start Checklist
 
-- [ ] Download both files (HTML and CSV)
+- [ ] Download both files (HTML and Excel workbook)
 - [ ] Place them in the same folder
 - [ ] Open HTML file in browser
 - [ ] Start checking off completed questions
